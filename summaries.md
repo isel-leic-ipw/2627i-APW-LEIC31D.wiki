@@ -3,7 +3,7 @@
 
 ***
 
-## <a name="lesson-01">Lesson 01 - APQ intro; Web Architecture Overview; Technologies</a>
+## <a name="lesson-01">Lesson 01 - APW intro; Web Architecture Overview; Technologies</a>
 
 * Introduction to the Web Programming and Architecture (APW) course
 * Assessment rules
