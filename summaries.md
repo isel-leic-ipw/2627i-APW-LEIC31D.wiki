@@ -11,7 +11,7 @@
 * **Technologies:**
   * **Client:** HTML, CSS, JavaScript
   * **Protocol:** HTTP
-  * **Server:** There are several programmable technology options available, using most programming languages, **including JavaScript*+.
+  * **Server:** There are several programmable technology options available, using most programming languages, **including JavaScript**.
 * **Historical evolution of JavaScript**:
   * from its inception in 1995, initially as a *scripting* language for the **browser**,
   * to its execution in the **Node.js** environment.
