@@ -1,6 +1,7 @@
 **Lessons:**
 * _08-09-2025_ - [Lesson 01 - APQ intro; Web Architecture Overview; Technologies](#lesson-01)
 * _09-09-2025_ - [Lesson 02 - Javascript Type System](#lesson-02)
+* _15-09-2025_ - [Lesson 03 - Javascript Functions; Arrays;](#lesson-03)
 
 ***
 
@@ -39,6 +40,12 @@
 * **Object literal:** `{ prop1: value1, prop: value2, … }`
 * **Properties** are members of an object that store values.
   * A property that stores a function is called a **method**.
+* Property accessors provide access to an object's properties:
+  * dot notation e.g. `obj.propName`
+  * bracket notation e.g. `obj["propName"]`
+
+## <a name="lesson-03">Lesson 03 - Javascript Functions; Arrays;</a>
+
 * **Functions** are **first-class objects** — functions have many of the same capabilities as other JavaScript objects:
   * They can be assigned to variables.
   * They can be passed as arguments.
