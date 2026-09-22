@@ -2,6 +2,7 @@
 * _08-09-2025_ - [Lesson 01 - APQ intro; Web Architecture Overview; Technologies](#lesson-01)
 * _09-09-2025_ - [Lesson 02 - Javascript Type System](#lesson-02)
 * _15-09-2025_ - [Lesson 03 - Javascript Functions; Arrays;](#lesson-03)
+* _22-09-2025_ - [Lesson 04 - Higher-order Functions](#lesson-04)
 
 ***
 
@@ -63,3 +64,26 @@
   * `numbers.pop()` — removes the last element.
   * `numbers.shift()` — removes the first element.
   * Iterating over an array: `for (let value of numbers) { ... }`
+
+## <a name="lesson-04">Lesson 04 - Higher-order Functions</a>
+
+* Functions can be created using **function expressions/declarations** or **arrow functions** (aka lambdas):
+  * named function declaration, e.g. `function foo() {}`
+  * anonymous function expression, e.g. `function () {}`
+  * **arrow function**, e.g. `() => {}` (often anonymous)
+* A function has a `name` property that represents its name.
+* An **anonymous function does not necessarily have `name === ""`**. 
+  * JavaScript can infer its name from the context, e.g. `const foo = function () {}` usually gives the function the name `"foo"`.
+* The **variable that refers to a function** is separate from the function's `name` property. 
+* The same function can be referenced by multiple variables without changing its `name`.
+***
+* Regular functions have access to `this` and `arguments`
+* **arrow functions do not have their own `this` or `arguments`**;
+  * they inherit them from the surrounding lexical scope.
+* `arguments` is an **array-like object**, not an `Array`. 
+  * It has indexed elements and a `length` property, but does not have standard `Array` methods such as `map()`, `filter()`, etc.
+* The number of **arguments** passed to a function does not have to match the number of declared **parameters**.
+* Ways to call a regular function:
+  * As a function, e.g. `foo()` → `this` is `undefined` in **strict mode**; in non-strict mode it is usually the global object.
+  * As an object method, e.g. `target.methodName()` → `this` refers to `target`.
+  * Using `call()` or `apply()` → `*
