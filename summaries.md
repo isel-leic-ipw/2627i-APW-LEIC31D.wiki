@@ -3,6 +3,7 @@
 * _09-09-2025_ - [Lesson 02 - Javascript Type System](#lesson-02)
 * _15-09-2025_ - [Lesson 03 - Javascript Functions; Arrays;](#lesson-03)
 * _22-09-2025_ - [Lesson 04 - Higher-order Functions](#lesson-04)
+* _23-09-2025_ - [Lesson 05 - ESM; Sync versus Async;](#lesson-05)
 
 ***
 
@@ -86,4 +87,36 @@
 * Ways to call a regular function:
   * As a function, e.g. `foo()` → `this` is `undefined` in **strict mode**; in non-strict mode it is usually the global object.
   * As an object method, e.g. `target.methodName()` → `this` refers to `target`.
-  * Using `call()` or `apply()` → `*
+  * Using `call()` or `apply()`
+
+
+## <a name="lesson-05">Lesson 05 - ESM; Sync versus Async;</a>
+
+* **Module** - Distributable and reusable software unit.
+* **ECMAScript Modules (ESM)** - Standard JavaScript module system based on `export` and `import`.
+* `export` - Makes variables, functions, or classes available to other modules. e.g. `export function sum(a, b) { return a + b; }`
+* `import` - Imports exported values from another module. e.g. `import { sum } from './math.js';`
+***
+* Distinction between **synchronous** and **asynchronous** call models.
+* **Synchronous** - The caller waits for an operation to complete before continuing. e.g. `const data = fs.readFileSync('file.txt', 'utf8');`
+* **Asynchronous** - The caller can continue executing while the operation is being completed. e.g. `fs.readFile('file.txt', 'utf8', cb);`
+* **Idiomatic Node.js callback convention** - `(err, data) => void`
+* Characteristics of the Node.js *callback* model:
+  * Signature: `(err, data) => void`
+  * The *callback* is typically the last argument passed to an asynchronous function.
+  * Error-first idiom: `if (err) return cb(err);`
+  * On success: `cb(null, data);`
+***
+* Other ways of working with asynchronous calls (covered in the Concurrent Programming course):
+  * *Promises*
+  * `async`/`await`
+* Implementation of an asynchronous callback-based API. Examples:
+  * `function countCharsAsync(file, cb) { ... }`
+  * `function printCountCharsAsync(folder, path, cb) { ... }`
+***
+* **Promise** - An object representing the eventual success or failure of an asynchronous operation.
+* JavaScript `Promise`:
+  * Three possible states: *Pending*, *Fulfilled* (success), or *Rejected* (failure).
+  * Registering callbacks: `promise.then(onFulfilled)` and `promise.catch(onRejected)`.
+  * `then()` and `catch()` return new `Promise` objects, enabling chaining.
+* **Promise chaining** - The result returned by*
