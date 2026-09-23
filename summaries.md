@@ -120,3 +120,5 @@
   * Registering callbacks: `promise.then(onFulfilled)` and `promise.catch(onRejected)`.
   * `then()` and `catch()` return new `Promise` objects, enabling chaining.
 * **Promise chaining** - The result returned by*
+* New implementation of `countChars` with `printCountChars` with promises.
+
