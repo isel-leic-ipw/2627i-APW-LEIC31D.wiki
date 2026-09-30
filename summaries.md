@@ -2,8 +2,11 @@
 * _08-09-2025_ - [Lesson 01 - APQ intro; Web Architecture Overview; Technologies](#lesson-01)
 * _09-09-2025_ - [Lesson 02 - Javascript Type System](#lesson-02)
 * _15-09-2025_ - [Lesson 03 - Javascript Functions; Arrays;](#lesson-03)
-* _22-09-2025_ - [Lesson 04 - Higher-order Functions](#lesson-04)
-* _23-09-2025_ - [Lesson 05 - ESM; Sync versus Async;](#lesson-05)
+* _16-09-2025_ - [Lesson 04 - Higher-order Functions](#lesson-04)
+* _22-09-2025_ - [Lesson 05 - ESM; Sync versus Async;](#lesson-05)
+* _23-09-2025_ - Lesson 06 - Lab03 
+* _29-09-2025_ - Lesson 07 - Lab04 + Assignment 01
+* _30-09-2025_ - [Lesson 08 - package; npm;](#lesson-08)
 
 ***
 
@@ -122,3 +125,11 @@
 * **Promise chaining** - The result returned by*
 * New implementation of `countChars` with `printCountChars` with promises.
 
+## <a name="lesson-08">Lesson 08 - package; npm;</a>
+
+- `package.json`
+- `npm init`
+- `npm install <pkg> --save` — downloads the `<pkg>` module and updates `package.json`
+- Local `node_modules` repository — add it to `.gitignore`
+- `npm install` — downloads the libraries specified in `package.json`
+- Example with `chalk` dependency
