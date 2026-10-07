@@ -1,12 +1,13 @@
 **Lessons:**
-* _08-09-2025_ - [Lesson 01 - APQ intro; Web Architecture Overview; Technologies](#lesson-01)
-* _09-09-2025_ - [Lesson 02 - Javascript Type System](#lesson-02)
-* _15-09-2025_ - [Lesson 03 - Javascript Functions; Arrays;](#lesson-03)
-* _16-09-2025_ - [Lesson 04 - Higher-order Functions](#lesson-04)
-* _22-09-2025_ - [Lesson 05 - ESM; Sync versus Async;](#lesson-05)
-* _23-09-2025_ - Lesson 06 - Lab03 
-* _29-09-2025_ - Lesson 07 - Lab04 + Assignment 01
-* _30-09-2025_ - [Lesson 08 - package; npm;](#lesson-08)
+* _08-09-2026_ - [Lesson 01 - APQ intro; Web Architecture Overview; Technologies](#lesson-01)
+* _09-09-2026_ - [Lesson 02 - Javascript Type System](#lesson-02)
+* _15-09-2026_ - [Lesson 03 - Javascript Functions; Arrays;](#lesson-03)
+* _16-09-2026_ - [Lesson 04 - Higher-order Functions](#lesson-04)
+* _22-09-2026_ - [Lesson 05 - ESM; Sync versus Async;](#lesson-05)
+* _23-09-2026_ - Lesson 06 - Lab03 
+* _29-09-2026_ - Lesson 07 - Lab04 + Assignment 01
+* _30-09-2026_ - [Lesson 08 - package; npm;](#lesson-08)
+* _07-10-2026_ - [Lesson 09 - Promise.all](#lesson-09)
 
 ***
 
@@ -133,3 +134,43 @@
 - Local `node_modules` repository — add it to `.gitignore`
 - `npm install` — downloads the libraries specified in `package.json`
 - Example with `chalk` dependency
+
+## <a name="lesson-09">Lesson 09 - Promise.all</a>
+
+* Promises:
+  * You cannot block while waiting for results.
+  * You cannot change a promise.
+* _Tell, don't ask_ — You cannot get the value of a promise; instead, tell the promise what to do next.
+* [Continuation-passing_style](https://en.wikipedia.org/wiki/Continuation-passing_style)
+* Chaining continuations;
+  * e.g. `fetch(uri).then(resp => resp.text()).then(body => body.length)`
+* Exercise:
+  * `fetchAndSum(...urls)` - fetches multiple URLs and returns a promise for the sum of their body lengths.
+```js
+function fetchAndSum(...urls) {
+  const bodies = urls
+    .map((a) => fetch(a))
+    .map((p) => p.then((resp) => resp.text()));
+
+  // Assuming urls contains at least one element
+  let prev = bodies[0].then((b) => b.length);
+  for (let i = 1; i < bodies.length; i++) {
+    const curr = bodies[i];
+    prev = prev.then((size) => curr.then((body) => size + body.length));
+  }
+  return prev;
+}
+```
+* Combining two promises by chaining their result:
+  * e.g. `prev.then((size) => curr.then((body) => size + body.length));`
+* `Promise.all()`:
+  * takes an iterable of promises as input and returns a **single Promise**.
+  * the returned promise fulfills **when all** of the input's promises fulfill.
+  * it rejects if any of the input's promises rejects, with this first rejection reason.
+* Alternative to the previous promise-chaining combination:
+
+```js
+Promise.all(bodies).then((arr) => {
+  return arr.reduce((prev, curr) => prev + curr.length, 0)
+});
+```
