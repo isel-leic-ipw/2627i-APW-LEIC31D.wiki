@@ -9,7 +9,7 @@
 * _30-09-2026_ - [Lesson 08 - package; npm;](#lesson-08)
 * _06-10-2026_ - [Lesson 09 - Promise.all](#lesson-09)
 * _07-10-2026_ - Lesson 10 - Assignment 01 - Q&A and progress review
-* _13-10-2026_ - Lesson 10 - Assignment 01 - Q&A and progress review
+* _13-10-2026_ - Lesson 11 - Assignment 01 - Q&A and progress review
 
 ***
 
