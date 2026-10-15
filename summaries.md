@@ -10,6 +10,7 @@
 * _06-10-2026_ - [Lesson 09 - Promise.all](#lesson-09)
 * _07-10-2026_ - Lesson 10 - Assignment 01 - Q&A and progress review
 * _13-10-2026_ - Lesson 11 - Assignment 01 - Q&A and progress review
+* _14-10-2026_ - [Lesson 12 - async/await; Concurrent vs Sequential Execution;](#lesson-12)
 
 ***
 
@@ -176,3 +177,30 @@ Promise.all(bodies).then((arr) => {
   return arr.reduce((prev, curr) => prev + curr.length, 0)
 });
 ```
+
+## <a name="lesson-12">Lesson 12 - async/await; Concurrent vs Sequential Execution;</a>
+
+- **Promises and `async/await`**: two approaches to handling asynchronous operations in JavaScript.
+  - `.then()` → chains continuations to process the results of promises.
+  - `async` → declares an asynchronous function that **always returns a Promise**.
+  - `await` → obtains the fulfilled value of a Promise, **without blocking the program**.
+- Implementation of `fetchBodySize` using both `.then()` chaining and `async/await`.
+---
+- **Creating a Promise using the `Promise` constructor**:
+  - `new Promise((resolve, reject) => { ... })` → creates a new Promise, initially in the **pending** state.
+  - The constructor receives an executor callback with two functions:
+    - `resolve(value)` → fulfills the Promise with a result.
+    - `reject(reason)` → rejects the Promise with an error.
+  - The Promise remains **pending** until it is settled.
+  - Example: accumulating asynchronous results and calling `resolve(sum)` when all responses have been received.
+- **`fetchAndSum` example**: fetch multiple URIs and calculate the sum of the response body sizes.
+  - Implementation using Promises, `.then()` continuations, and the `Promise` constructor.
+  - Accumulation of results as responses arrive, **regardless of their completion order**.
+- **Sequential vs Concurrent Execution**:
+  - Using `await` inside a `for...of` loop → **sequential execution**, where each request starts only after the previous one completes.
+  - Starting all requests before awaiting their results → **concurrent execution**.
+  - `async/await` simplifies asynchronous code but **does NOT automatically guarantee concurrency**.
+- Concurrent implementation of `fetchAndSum` using `async/await`:
+  - Start all requests and collect their Promises in an array.
+  - Iterate over the Promises using `await` to accumulate their results.
+  - Preserve concurrency while benefiting from the readability of `async/await`.
