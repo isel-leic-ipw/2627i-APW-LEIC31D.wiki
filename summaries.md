@@ -11,6 +11,7 @@
 * _07-10-2026_ - Lesson 10 - Assignment 01 - Q&A and progress review
 * _13-10-2026_ - Lesson 11 - Assignment 01 - Q&A and progress review
 * _14-10-2026_ - [Lesson 12 - async/await; Concurrent vs Sequential Execution;](#lesson-12)
+* _20-10-2026_ - [Lesson 13 - HTTP; Express;](#lesson-13)
 
 ***
 
@@ -204,3 +205,67 @@ Promise.all(bodies).then((arr) => {
   - Start all requests and collect their Promises in an array.
   - Iterate over the Promises using `await` to accumulate their results.
   - Preserve concurrency while benefiting from the readability of `async/await`.
+
+## <a name="lesson-13">Lesson 13 - HTTP; Express;</a>
+
+[Architecture of the World Wide Web](https://www.w3.org/TR/webarch/)
+* **URI (Uniform Resource Identifier)**:
+  - **Unambiguously** identifies a particular **resource**.
+  - General format: `scheme:[//authority]path[?query][#fragment]`.
+  - Scheme examples: `http://` → HTTP protocol.
+* **HTTP Request**:
+    ```http
+    METHOD URI HTTP/VERSION
+    Header-Name: Header-Value
+
+    <Optional Request Body>
+    ```
+* Request methods:
+  - `GET` → retrieve a resource.
+  - `POST` → submit data for processing.
+  - `PUT` → create or replace a resource.
+  - `DELETE` → delete a resource.
+* **HTTP Response**:
+    ```http
+    HTTP/VERSION STATUS-CODE REASON-PHRASE
+    Header-Name: Header-Value
+
+    <Optional Response Body>
+    ```
+* **Headers** - provide additional information about the request or response
+* The **request body** is **optional** and depends on the method and request.
+* The **response body** contains the representation of the resource or other
+  returned data, when applicable.
+* Status code → indicates the result of processing the request:
+  * **1xx Informational** – the request was received, and processing is
+    continuing.
+  * **2xx Successful** – the request was successfully received, understood, and
+    accepted.
+  * **3xx Redirection** – further action is needed to complete the request.
+  * **4xx Client Error** – the request contains invalid syntax or cannot be
+    fulfilled.
+  * **5xx Server Error** – the server failed to fulfill a valid request.
+***
+* Basic Node.js HTTP Server
+  - `import http from "node:http";` — imports Node.js’s built-in HTTP module for
+    an HTTP server.
+  - `const server = http.createServer((req, res) => { /* Handling logic */ });`
+  - `server.listen(3000);` — starts the server and listens for incoming
+    connections on port `3000`.
+  - `res.setHeader(name, value)` — sets an HTTP response header.
+  - `res.write(chunk)` — sends a chunk of the response body.
+  - `res.end([data])` — optionally sends a final chunk and signals that the
+    response is complete.
+- **Common HTTP headers:** `Host`, `Content-Type`, `Content-Length`.
+- **Internet Media Types (MIME types)** 
+  - define the format of the data exchanged over HTTP.
+  - Examples: `text/html`, `image/png`, and `application/json` 
+  - see RFC 2046 for the general media type framework
+***
+* Express - on top of Node.js’s built-in HTTP server simplifies **routing**,
+  **middleware**, **request/response** handling, and **error handling**.
+- Handler — a function that processes an HTTP request and produces a response.
+- Middleware — a function that runs during the request–response cycle,
+  potentially inspecting or modifying the request/response, executing logic, and
+  passing control to the next middleware or handler.
+- Middleware — e.g. `app.use(express.json())`
