@@ -12,6 +12,7 @@
 * _13-10-2026_ - Lesson 11 - Assignment 01 - Q&A and progress review
 * _14-10-2026_ - [Lesson 12 - async/await; Concurrent vs Sequential Execution;](#lesson-12)
 * _20-10-2026_ - [Lesson 13 - HTTP; Express;](#lesson-13)
+* _21-10-2026_ - [Lesson 14 - Express; Routing; Argument Parser;](#lesson-14)
 
 ***
 
@@ -269,3 +270,20 @@ Promise.all(bodies).then((arr) => {
   potentially inspecting or modifying the request/response, executing logic, and
   passing control to the next middleware or handler.
 - Middleware — e.g. `app.use(express.json())`
+
+## <a name="lesson-14">Lesson 14 - Express; Routing; Argument Parser;</a>
+
+* _Routing_ : `app.METHOD(PATH, HANDLER)`
+  * `app` is an instance of express.
+   * `METHOD` is an HTTP request method, in lowercase.
+   * `PATH` is a path on the server.
+   * `HANDLER` is the function executed when the route is matched.
+* `HANDLER` - handling function - `function(req, resp, next)`
+* Middleware:
+  * `app.use(PATH, HANDLER)` - for any method.
+  * `app.use(HANDLER)      ` - for any method and any path.
+* _route parameters_ - `/path/:param1/`
+* `req.params` - route parameters specified in path
+* `req.query` - query string parameters
+* `resp.send()` -- includes call to `end()` and `content-type` as HTML
+* `resp.json()` -- serializes (`JSON.stringify`) to  JSON and `content-type` as JSON.
