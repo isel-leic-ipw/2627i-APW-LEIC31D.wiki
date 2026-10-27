@@ -13,6 +13,7 @@
 * _14-10-2026_ - [Lesson 12 - async/await; Concurrent vs Sequential Execution;](#lesson-12)
 * _20-10-2026_ - [Lesson 13 - HTTP; Express;](#lesson-13)
 * _21-10-2026_ - [Lesson 14 - Express; Routing; Argument Parser;](#lesson-14)
+* _21-10-2026_ - [Lesson 15 - Design of an HTTP API;](#lesson-15)
 
 ***
 
@@ -287,3 +288,40 @@ Promise.all(bodies).then((arr) => {
 * `req.query` - query string parameters
 * `resp.send()` -- includes call to `end()` and `content-type` as HTML
 * `resp.json()` -- serializes (`JSON.stringify`) to  JSON and `content-type` as JSON.
+
+## <a name="lesson-15">Lesson 15 - Design of an HTTP API</a>
+
+* **Reason about resources** — identify the resources exposed by the API (e.g.,
+  `courses`, `students`, `enrollments`).
+* **Resources ≠ Representations**:
+  * **resource** is an abstract entity; 
+  * **representation** is a description of its state in a particular format
+(e.g., JSON, HTML).
+* **One resource, multiple representations** — a resource may have
+  representations in different media types, negotiated using HTTP headers such
+  as `Accept`.
+* **Map resources to URI paths**
+  * use URIs to identify resources (e.g.,   `/courses/42`).
+  * a URI identifies a resource;
+  * it does not necessarily identify a specific representation.
+* **Map operations to HTTP methods** — use methods according to their
+  standardized semantics:
+  * `GET` — retrieve a representation.
+  * `POST` — submit data for processing or create a resource within a
+    collection.
+  * `PUT` — create or replace the state of a resource at a known URI.
+  * `DELETE` — delete a resource.
+* **Avoid verbs in paths when possible** — if a path contains an action (e.g.,
+  `/createCourse`), consider whether an HTTP method already expresses that
+  operation (e.g., `POST /courses`).
+  * verbs are not forbidden in paths; 
+  * some   operations do not map naturally to standard HTTP methods.
+* **Prefer plural collection names** — use `/courses` rather than `/course` for
+  a collection. This is a common convention, not an HTTP requirement.
+  * **Consistency** is more important than singular versus plural.
+* **Use resource nesting in URI paths when appropriate** — express **containment**
+  or meaningful relationships by placing related resources in context (e.g.,
+  `/courses/42/students`). 
+  * Avoid excessive nesting.
+  * Path structure does not imply class inheritance or automatically establish a
+  formal parent–child relationship between resources.
