@@ -325,3 +325,23 @@ Promise.all(bodies).then((arr) => {
   * Avoid excessive nesting.
   * Path structure does not imply class inheritance or automatically establish a
   formal parent–child relationship between resources.
+
+## <a name="lesson-16">Lesson 16 - Backend Organisation: api, services, data</a>
+
+* **OpenAPI**
+  - A standard, language-independent description of an HTTP API.
+  - Describes paths, HTTP methods, parameters, request bodies, responses, and data schemas.
+  - Allows API documentation and tools to be generated from an API description.
+* Translate the `shopping-list-api` routes into an **OpenAPI specification**.
+* Create a **skeleton for an Express app**.
+* Use `swagger-ui-express` to serve interactive API documentation and test API endpoints through Swagger UI.
+* **Organising `shopping-list-api`:**
+  - DB → **data** → **services** → **api** → 🌐
+  - **data** — manages data persistence, with different implementations for different formats or storage systems (e.g., in-memory, SQL).
+  - **services** — implements domain logic, independent of the API or UI, promoting:
+    1. **Reusability**
+    2. **Testability**
+  - **api**:
+    - Parses HTTP requests and invokes the appropriate services.
+    - Translates service results into HTTP responses, including status codes, headers, and response bodies.
+* Because **data** may involve asynchronous I/O operations, all layers above it must support a **Promises-based API**.
