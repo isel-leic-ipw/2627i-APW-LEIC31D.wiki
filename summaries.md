@@ -14,7 +14,7 @@
 * _20-10-2026_ - [Lesson 13 - HTTP; Express;](#lesson-13)
 * _21-10-2026_ - [Lesson 14 - Express; Routing; Argument Parser;](#lesson-14)
 * _27-10-2026_ - [Lesson 15 - Design of an HTTP API;](#lesson-15)
-* _28-10-2026_ - [Lesson 16 - Backend Organisation: api, services, data](#lesson-15)
+* _28-10-2026_ - [Lesson 16 - Backend Organisation: api, services, data](#lesson-16)
 
 ***
 
