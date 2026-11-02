@@ -12,9 +12,9 @@ g03 | Duarte Caselli| 54051 |  
 g03 | Tiago Wang | 53703 |  
 g03 | Matilde Igreja | 54090 |  
 -- | -- | -- | --
-g04 |   |   |  
-g04 |   |   |  
-g04 |   |   |  
+g04 | Rodrigo Silva  | 53792  |  
+g04 | Martim Boto  | 53821  |  
+g04 | Gabriel Diniz  |  53681 |  
 -- | -- | -- | --
 g05 |   |   |  
 g05 |   |   |  
