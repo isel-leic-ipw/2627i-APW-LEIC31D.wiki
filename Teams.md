@@ -28,7 +28,7 @@ g07 | Alexandre Dionísio | 53762 |  
 g07 | Ângelo Cruz | 53824 | 
 g07 |   |   |  
 -- | -- | -- | --
-g08 |   |   |  
-g08 |   |   |  
-g08 |   |   |  
+g08 | Martim Oliveira | 53917 |  
+g08 | Tiago Lopes | 53920 |  
+g08 | Miguel Fernandes | 53633 |  
 -- | -- | -- | --
