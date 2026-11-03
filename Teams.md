@@ -1,8 +1,8 @@
 Team Id | Name | Nr | DONE
 -- | -- | -- | --
-g01 |   |   |  
-g01 |   |   |  
-g01 |   |   |  
+g01 | Miguel Lavado | 53713 |  
+g01 | Pedro Silva  |  53663 |  
+g01 | Miguel Silva  | 53612  |  
 -- | -- | -- | --
 g02 |   |   |  
 g02 |   |   |  
