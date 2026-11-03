@@ -20,9 +20,9 @@ g05 | Pedro Afonso | 47654 |  
 g05 | Miguel Ferreira  | 46026  |  
 g05 |   |   |  
 -- | -- | -- | --
-g06 |   |   |  
-g06 |   |   |  
-g06 |   |   |  
+g06 |Alexandre Ceita|53763|  
+g06 |Afonso Gato|53882|  
+g06 |Gilman Chandamissa|53878|  
 -- | -- | -- | --
 g07 | Alexandre Dionísio | 53762 |  
 g07 | Ângelo Cruz | 53824 | 
