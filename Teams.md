@@ -4,8 +4,8 @@ g01 | Miguel Lavado | 53713 |  
 g01 | Pedro Silva  |  53663 |  
 g01 | Miguel Silva  | 53612  |  
 -- | -- | -- | --
-g02 |   |   |  
-g02 |   |   |  
+g02 |  Madalena da Cruz Fernandes Miranda Ricardo | 53910  |  
+g02 |  Daniela Filipa Teixeira Rebelo | 53562  |  
 g02 |   |   |  
 -- | -- | -- | --
 g03 | Duarte Caselli| 54051 |  
