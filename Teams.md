@@ -17,7 +17,7 @@ g04 | Martim Boto  | 53821  |  
 g04 | Gabriel Diniz  |  53681 |  
 -- | -- | -- | --
 g05 | Pedro Afonso | 47654 |  
-g05 |   |   |  
+g05 | Miguel Ferreira  | 46026  |  
 g05 |   |   |  
 -- | -- | -- | --
 g06 |   |   |  
