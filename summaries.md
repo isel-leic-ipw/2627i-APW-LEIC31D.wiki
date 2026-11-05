@@ -15,6 +15,7 @@
 * _21-10-2026_ - [Lesson 14 - Express; Routing; Argument Parser;](#lesson-14)
 * _27-10-2026_ - [Lesson 15 - Design of an HTTP API;](#lesson-15)
 * _28-10-2026_ - [Lesson 16 - Backend Organisation: api, services, data](#lesson-16)
+* _04-11-2026_ - [Lesson 18 - Shopping List API: Error Handling and User Authentication](#lesson-18)
 
 ***
 
@@ -346,3 +347,63 @@ Promise.all(bodies).then((arr) => {
     - Parses HTTP requests and invokes the appropriate services.
     - Translates service results into HTTP responses, including status codes, headers, and response bodies.
 * Because **data** may involve asynchronous I/O operations, all layers above it must support a **Promises-based API**.
+
+## <a name="lesson-18">Lesson 18 - Shopping List API: Error Handling and User Authentication</a>
+
+* **HTTP Input Validation** — Validating request parameters at the API layer:
+  - Checking for a required body: `if (!req.body) return res.status(400).json({message: "..." })`.
+  - Type validation: `typeof name !== "string"`.
+  - Number validation: `isNaN(quantity)`.
+  - Checking for missing required route parameters: `req.params.listId`.
+  - Returning **400 Bad Request** for input validation failures.
+* **Error Handling Strategy — Mapping Domain Errors to HTTP Status Codes**:
+  - Domain layer (`services`) throws structured error objects with a `code`
+    property: `{ code: N, message: "..." }`.
+  - API layer catches errors using `.catch(err => { ... })` and maps domain
+    error codes to HTTP status codes:
+    - **404 Not Found** (`code: 1`) — resource does not exist (e.g., list not
+      found).
+    - **400 Bad Request** (`code: 2`) — invalid domain state (e.g., quantity ≤
+      0).
+    - **401 Unauthorized** (`code: 4`) — user lacks authorization (e.g., list
+      owned by another user).
+    - **500 Internal Server Error** (default) — unhandled or unexpected errors.
+  - Domain validations in `createListItem`:
+    - Verify that the list exists: `if (list === undefined) throw { code: 1, ...}`.
+    - Verify that quantity is greater than zero: `if (quantity <= 0) throw {code: 2, ... }`.
+    - Verify user ownership: `if (list.userId != user.userId) throw { code: 4,... }`.
+* **User Authentication with Bearer Scheme**:
+  - HTTP **Authorization** header format: `Authorization: Bearer <token>`.
+  - Authentication middleware checks:
+    1. Header exists: `if (!req.headers.authorization) return
+       res.status(401)...`.
+    2. Scheme is Bearer: `req.headers.authorization.indexOf("Bearer") >= 0`.
+    3. Token is valid: extract the token and verify it against registered users.
+  - **WWW-Authenticate** response header: `res.header("WWW-Authenticate",
+    "Bearer")` — indicates that Bearer authentication is required.
+  - Returning **401 Unauthorized** when authentication fails or the token is
+    invalid.
+  - Token extraction: `const arr = req.headers.authorization.split("Bearer ");
+    const token = arr[1];`.
+* **User Authorization**:
+  - Associating resources (lists) with users through the `userId` property.
+  - Authentication middleware sets `req.user` after successful authentication,
+    making user information available to route handlers.
+  - Service layer checks resource ownership before modifying resources: `if
+    (list.userId != user.userId) throw { code: 4, ... }`.
+  - Preventing users from modifying resources they do not own.
+  - Users stored with `name`, `token`, and `userId` properties.
+  - `getUserByToken(token)` → retrieves a user by token.
+* **Middleware Ordering in Express**:
+  - Authentication middleware is applied after unprotected routes (e.g., `GET
+    /lists`) using `app.use()`.
+  - All routes defined after the middleware inherit its authentication
+    requirements.
+  - Routes defined before the middleware remain unprotected.
+* **`.http` Files for API Testing**:
+  - VSCode REST Client extension allows testing HTTP endpoints directly from
+    `.http` files.
+  - Test cases cover valid requests, input validation failures, and domain logic
+    errors.
+  - Examples include missing parameters, type mismatches, invalid domain states,
+    and authorization checks.
