@@ -15,7 +15,10 @@
 * _21-10-2026_ - [Lesson 14 - Express; Routing; Argument Parser;](#lesson-14)
 * _27-10-2026_ - [Lesson 15 - Design of an HTTP API;](#lesson-15)
 * _28-10-2026_ - [Lesson 16 - Backend Organisation: api, services, data](#lesson-16)
+* _03-11-2026_ - Lesson 17 - Labs Q&A and progress review
 * _04-11-2026_ - [Lesson 18 - Shopping List API: Error Handling and User Authentication](#lesson-18)
+* _11-10-2026_ - Lesson 19 - Assignment 02 - Q&A and progress review
+* _12-11-2026_ - [Lesson 20 - Dependency Injection](#lesson-20)
 
 ***
 
@@ -407,3 +410,46 @@ Promise.all(bodies).then((arr) => {
     errors.
   - Examples include missing parameters, type mismatches, invalid domain states,
     and authorization checks.
+
+## <a name="lesson-20">Lesson 20 - Dependency Injection</a>
+
+* **Dependency Injection (DI)**:
+  - A technique for providing a component with its dependencies instead of having them hard-coded inside its source code.
+* Application dependency structure:
+```
+index ──→ api ──→ services ──┬──→ data-mem
+                             │
+                             └──→ unsplash-api.js
+```
+* **Unit Testing and External Dependencies**:
+  - Unit tests are required for non-HTTP modules, particularly the **Domain** and **Services** layers.
+  - Unit tests should NOT depend on external services (e.g., RAWG, Unsplash, or other APIs), because:
+    - External services may impose rate limits.
+    - External services may be unavailable or experience downtime.
+    - etc
+* **Fakes and Mocks**:
+  - A **Fake** or **Mock** provides an alternative implementation of an external dependency for testing purposes.
+  - `unsplash-fake.js` provides the same interface/functions as `unsplash-api.js`, allowing services to be tested without making real HTTP requests.
+* `services` → `unsplash-api.js` → performs HTTP requests to the Unsplash API.
+* `services` → `unsplash-fake.js` → provides the same interface/functions as the real implementation, but uses fake behavior.
+* **Replacing Dependencies Without Changing Source Code**:
+* **Avoid** hard-coding the dependency on a particular implementation inside the services:
+  - `import { getImageUri } from "./unsplash-api.js";`
+  - `import { getImageUri } from "./unsplash-fake.js";`
+* **Goal**: use the appropriate implementation depending on the execution context, **without manually modifying** the services source code.
+***
+* **Dependency Injection with `createServices(getImageUri)`**:
+* `createServices(getImageUri)` → a factory function that creates and returns the services object.
+* `getImageUri` → an injected dependency responsible for obtaining an image URI for a given product.
+* The dependency is provided as a function parameter rather than being hard-coded or imported directly inside the services module.
+* Dependency validation:
+  - `if (!getImageUri) throw Error(...)` → ensures that an implementation of `getImageUri` is provided.
+  - Prevents creating the services object without the required dependency.
+* The returned services object exposes the application operations:
+  - `getUserByToken`
+  - `getLists`, `getListItems`
+  - `createList`, `updateList`, `deleteList`
+  - `createListItem`, `deleteListItem`, `toggleListItemStatus`
+- **Different implementations can be injected without changing the services source code**:
+  - Running the application → **inject the real** implementation (`unsplash-api.js`).
+  - Running unit tests → **inject the fake** implementation (`unsplash-fake.js`).
