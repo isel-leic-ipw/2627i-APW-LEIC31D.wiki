@@ -19,6 +19,8 @@
 * _04-11-2026_ - [Lesson 18 - Shopping List API: Error Handling and User Authentication](#lesson-18)
 * _11-10-2026_ - Lesson 19 - Assignment 02 - Q&A and progress review
 * _12-11-2026_ - [Lesson 20 - Dependency Injection](#lesson-20)
+* _17-10-2026_ - Lesson 21 - Assignment 02 - Q&A and progress review
+* _18-11-2026_ - [Lesson 22 - HTML; CSS; Bootstrap;](#lesson-22)
 
 ***
 
@@ -453,3 +455,60 @@ index ──→ api ──→ services ──┬──→ data-mem
 - **Different implementations can be injected without changing the services source code**:
   - Running the application → **inject the real** implementation (`unsplash-api.js`).
   - Running unit tests → **inject the fake** implementation (`unsplash-fake.js`).
+
+## <a name="lesson-22">Lesson 22 - HTML; CSS; Bootstrap;</a>
+
+- **HTML (HyperText Markup Language)**
+- Defines the **structure and content** of a web document.
+- HTML elements and text nodes form a **document tree** (DOM structure).
+- **Elements, tags and attributes**:
+  - Tags define the beginning and end of HTML elements.
+  - Attributes provide additional information about elements.
+- Basic HTML document structure:
+  ```html
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <meta charset="utf-8">
+    </head>
+    <body>
+      <!-- Document content -->
+    </body>
+  </html>
+  ```
+- **Text nodes** → represent the text content inside HTML elements.
+- **Semantic elements** → describe the meaning and purpose of their content, e.g. `<caption>`, `<thead>`, and `<nav>`.
+- `<div>` and `<span>` → generic containers without specific semantic meaning.
+- **Block elements** → start on a new line and typically occupy the available width.
+- **Inline elements** → flow within the surrounding text without starting a new line.
+- **Void elements** → cannot contain child elements or text nodes and do not require closing tags, e.g. `<img>`, `<br>`, and `<hr>`.
+***
+- **CSS (Cascading Style Sheets)**
+- Defines the **presentation and styling** of HTML content.
+- CSS rules consist of:
+  - **Selector** → identifies the HTML elements to style.
+  - **Properties and values** → define the styles to apply.
+- CSS syntax:
+  ```css
+  selector {
+    property: value;
+  }
+  ```
+- **Types of CSS styles**:
+  - Inline styles → defined directly in an HTML element using the `style` attribute.
+  - Internal styles → defined inside a `<style>` element in the HTML document.
+  - External styles → defined in separate `.css` files and included using `<link>`.
+- **CSS Box Model**:
+  - `content` → the actual content of the element.
+  - `padding` → space between the content and the border.
+  - `border` → surrounds the padding and content.
+  - `margin` → space outside the border.
+***
+- **Bootstrap**
+- A front-end framework providing ready-made CSS classes for styling HTML elements.
+- Provides predefined styles, spacing utilities, and responsive layouts.
+- Included using a stylesheet reference:
+  ```html
+  <link href="bootstrap.min.css" rel="stylesheet">
+  ```
+- Supports **responsive, mobile-first front-end web development**.
