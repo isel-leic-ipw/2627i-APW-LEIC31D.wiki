@@ -8,5 +8,5 @@ November 24 | 18:15 |
 November 25 | 15:15 | 
 November 25 | 16:00 | g06
 November 25 | 16:45 | g04
-November 25 | 17:30 | 
+November 25 | 17:30 | g01
 
