@@ -1,0 +1,12 @@
+Date | Time | Group 
+-- | -- | --
+November 24 | 15:15 | 
+November 24 | 16:00 | 
+November 24 | 16:45 | 
+November 24 | 17:30 | 
+November 24 | 18:15 | 
+November 25 | 15:15 | 
+November 25 | 16:00 | 
+November 25 | 16:45 | 
+November 25 | 17:30 | 
+
