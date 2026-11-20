@@ -3,7 +3,7 @@ Date | Time | Group 
 November 24 | 15:15 | 
 November 24 | 16:00 | 
 November 24 | 16:45 | g08
-November 24 | 17:30 | 
+November 24 | 17:30 | g09
 November 24 | 18:15 | g02
 November 25 | 15:15 | g03
 November 25 | 16:00 | g06
