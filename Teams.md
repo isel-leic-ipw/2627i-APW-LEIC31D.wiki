@@ -36,7 +36,7 @@ g09 |Idiane Correia |53148 |  
 g09 |Weronika Grzybowska|55593|  
 g09 |  | |  
 -- | -- | -- | --
-g10 | | |  
+g10 | Miguel Lopes | 47154 |  
 g10 | | |  
 g10 |  | |  
 -- | -- | -- | --
