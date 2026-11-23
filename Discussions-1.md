@@ -1,6 +1,6 @@
 Date | Time | Group 
 -- | -- | --
-November 24 | 15:15 | 
+November 24 | 15:15 | g10
 November 24 | 16:00 | g07
 November 24 | 16:45 | g08
 November 24 | 17:30 | g09
