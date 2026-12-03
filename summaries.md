@@ -21,6 +21,12 @@
 * _12-11-2026_ - [Lesson 20 - Dependency Injection](#lesson-20)
 * _17-10-2026_ - Lesson 21 - Assignment 02 - Q&A and progress review
 * _18-11-2026_ - [Lesson 22 - HTML; CSS; Bootstrap;](#lesson-22)
+* _24-11-2026_ - Lesson 23 - Assignment 02 - Q&A and progress review
+* _25-11-2026_ - Lesson 24 - Assignment 02 - Q&A and progress review
+* _01-12-2026_ - Lesson 25 - Holiday
+* _02-12-2026_ - [Lesson 26 - Elasticsearch;](#lesson-26)
+
+Lesson 
 
 ***
 
@@ -512,3 +518,26 @@ index ──→ api ──→ services ──┬──→ data-mem
   <link href="bootstrap.min.css" rel="stylesheet">
   ```
 - Supports **responsive, mobile-first front-end web development**.
+
+## <a name="lesson-26">Lesson 26 - Elasticsearch</a>
+
+* **ElasticSearch**: 
+  - Resources are JSON documents
+  - _schema-free_ + RESTful + NoSQL
+  - Stores and indexes JSON documents  via HTTP:
+* RESTFull API: HTTP based + Resources by URI
+  * HTTP GET - returns a resource
+  * HTTP PUT - updates a resource identified by given URI
+  * HTTP POST - inserts a new resources and generates a new URI
+  * HTTP DELETE - removes a resource
+* URI = `<elastic host>:<port>/index/type/<_id>`
+* URI e.g. `localhost:9200/tasks/_doc_/t01`
+* Use cases:
+   * `curl http://localhost:9200/_cat           ` -- info about the _cluster_
+   * `curl http://localhost:9200/tasks          ` -- details about a particular _index_, e.g. `tasks`
+   * `curl http://localhost:9200/tasks/_search  ` -- listing documents of an _index_, e.g. `tasks`
+   * `curl http://localhost:9200/tasks/_doc_/t01` -- details of a document with `_id` = `t01` and `type` = `_doc`
+* Manipulate: 
+   * `curl -X PUT http://localhost:9200/tasks             ` -- Creates an index e.g. `tasks`
+   * `curl -X DELETE http://localhost:9200/tasks/_doc_/t01` -- Removes the document with `_id` = `t01`
+   * `curl -X POST` versus `PUT` to create or update a document, e.g. `task1.json`:
