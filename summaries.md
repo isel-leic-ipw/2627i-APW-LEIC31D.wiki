@@ -22,7 +22,7 @@
 * _17-10-2026_ - Lesson 21 - Assignment 02 - Q&A and progress review
 * _18-11-2026_ - [Lesson 22 - HTML; CSS; Bootstrap;](#lesson-22)
 * _24-11-2026_ - Lesson 23 - Assignment 02 - Q&A and progress review
-* _25-11-2026_ - Lesson 24 - Assignment 02 - Q&A and progress review
+* _25-11-2026_ - [Lesson 24 - Server-Side Rendering with Handlebars; Forms; Post/Redirect/Get](#lesson-24);
 * _01-12-2026_ - Lesson 25 - Holiday
 * _02-12-2026_ - [Lesson 26 - Elasticsearch;](#lesson-26)
 
@@ -518,6 +518,44 @@ index ──→ api ──→ services ──┬──→ data-mem
   <link href="bootstrap.min.css" rel="stylesheet">
   ```
 - Supports **responsive, mobile-first front-end web development**.
+
+## <a name="lesson-24">Lesson 24 - Server-Side Rendering with Handlebars; Forms; Post/Redirect/Get;</a>
+
+* **Server-Side Rendering (SSR)**:
+  - HTML is generated on the server and sent to the browser.
+  - Handlebars expressions are evaluated in Node.js, not in the browser.
+* **Handlebars** — a templating engine that generates HTML from templates and a JavaScript object called the **context**.
+  - `{{title}}` — accesses the `title` property of the current context.
+  - `{{product.name}}` — accesses the `name` property of the object stored in the `product` property of the current context.
+* **Compile a template**:
+  - `const renderFunc = Handlebars.compile(template)` — compiles a `template` into a rendering function.
+  - `renderFunc(context)` — generates HTML using the supplied `context`.
+* **Configure Handlebars in Express** using `express-handlebars`:
+  - `app.engine('hbs', engine({...}))` — registers Handlebars as the template engine.
+  - `res.render('home', context)` — renders `views/home.hbs` using the supplied context and sends the resulting HTML response.
+* **Layouts and views**:
+  - **Layout** — defines the common HTML structure shared by multiple pages (e.g., `views/layouts/main.hbs`).
+  - **View** — defines the page-specific content (e.g., `views/home.hbs`).
+  - `{{{body}}}` — marks where the rendered view is inserted into the layout.
+* **Handlebars block helpers**:
+  - `{{#if value}} ... {{else}} ... {{/if}}` — conditionally renders content depending on whether a value is truthy.
+  - `{{#each items}} ... {{/each}}` — iterates over an array. Inside the block, `this` refers to the current item, and its properties can be accessed directly (e.g., `{{name}}`).
+* **HTML forms**:
+  - `app.use(express.urlencoded({ extended: false }))` — middleware that parses URL-encoded request bodies.
+  - `req.body` — contains the submitted form fields.
+  - Form `action` specifies the destination path;
+  - Form `method` specifies the HTTP method;
+  - e.g. `method="post"` submits the form using HTTP POST.
+  - `res.redirect('/')` — redirects the client to another URL after processing the form (Post/Redirect/Get pattern).
+* [Post/Redirect/Get](https://en.wikipedia.org/wiki/Post/Redirect/Get)
+  - **Post/Redirect/Get (PRG)** — a design pattern for handling form submissions:
+    1. **POST** — the browser submits the form data to the server.
+    2. **Redirect** — the server processes the submission and responds with a redirect (e.g., `res.redirect('/')`).
+    3. **GET** — the browser follows the redirect and requests the resulting page.
+  - PRG prevents a page refresh from directly resubmitting the original POST request, reducing accidental duplicate form submissions. It does not, by itself, guarantee that duplicate operations cannot occur.
+* **Static assets**:
+  - `app.use(express.static('public'))` — serves static files from the `public` directory.
+  - Example: `<link rel="stylesheet" href="/style.css">` includes a CSS file served from `public/style.css`.
 
 ## <a name="lesson-26">Lesson 26 - Elasticsearch</a>
 
