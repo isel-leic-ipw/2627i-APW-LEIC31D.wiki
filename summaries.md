@@ -24,7 +24,9 @@
 * _24-11-2026_ - Lesson 23 - Assignment 02 - Q&A and progress review
 * _25-11-2026_ - [Lesson 24 - Server-Side Rendering with Handlebars; Forms; Post/Redirect/Get](#lesson-24);
 * _01-12-2026_ - Lesson 25 - Holiday
-* _02-12-2026_ - [Lesson 26 - Elasticsearch;](#lesson-26)
+* _02-12-2026_ - [Lesson 26 - Elasticsearch; Assignment 03 - Q&A and progress review](#lesson-26)
+* _08-12-2026_ - Lesson 27 - Holiday
+* _09-12-2026_ - [Lesson 28 - Accessing Elasticsearch from JavaScript; Assignment 03 - Q&A and progress review](#lesson-28)
 
 Lesson 
 
@@ -579,3 +581,29 @@ index ──→ api ──→ services ──┬──→ data-mem
    * `curl -X PUT http://localhost:9200/tasks             ` -- Creates an index e.g. `tasks`
    * `curl -X DELETE http://localhost:9200/tasks/_doc_/t01` -- Removes the document with `_id` = `t01`
    * `curl -X POST` versus `PUT` to create or update a document, e.g. `task1.json`:
+
+## <a name="lesson-28">Lesson 28 - Accessing Elasticsearch from JavaScript</a>
+
+- JavaScript can access Elasticsearch through its HTTP API using `fetch()`.
+- A search request can be sent to the `_search` endpoint of an index.
+- `fetch()` returns a `Response` object:
+  - Use `response.json()` to parse the response body into a JavaScript object.
+- The Elasticsearch search response contains metadata and the search results:
+  - `hits.hits` is an array containing the matching documents.
+  - Each result's `_source` property contains the original document.
+  - Other properties, such as `_id`, `_index` and `_score`, provide metadata about the result.
+- Access a document's data through `data.hits.hits[i]._source`. 
+- Check whether the array is empty before accessing a result.
+- Always check `response.ok` to detect HTTP errors, since `fetch()` does not reject its Promise for HTTP error status codes.
+- Elasticsearch supports searching an index through the `_search` endpoint using HTTP GET.
+- Example:
+  ```http
+  GET http://localhost:9200/tasks/_search?q=description:Monsanto
+  ```
+- Breakdown:
+  - `localhost:9200`: Elasticsearch server address.
+  - `tasks`: index to search.
+  - `_search`: search endpoint.
+  - `q=description:Monsanto`: query-string parameter that searches for documents matching `Monsanto` in the `description` field.
+- Elasticsearch returns a JSON response containing the matching documents in `hits.hits`.
+- Each matching document's original data is available in its `_source` property.
