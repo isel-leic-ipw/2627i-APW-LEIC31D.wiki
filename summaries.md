@@ -27,6 +27,7 @@
 * _02-12-2026_ - [Lesson 26 - Elasticsearch; Assignment 03 - Q&A and progress review](#lesson-26)
 * _08-12-2026_ - Lesson 27 - Holiday
 * _09-12-2026_ - [Lesson 28 - Accessing Elasticsearch from JavaScript; Assignment 03 - Q&A and progress review](#lesson-28)
+* _15-12-2026_ - [Lesson 29 - HTTP Cookies; Set-Cookie and Cookie headers; Max-Age; HttpOnly and SameSite; Lab15](#lesson-29)
 
 Lesson 
 
@@ -607,3 +608,51 @@ index ──→ api ──→ services ──┬──→ data-mem
   - `q=description:Monsanto`: query-string parameter that searches for documents matching `Monsanto` in the `description` field.
 - Elasticsearch returns a JSON response containing the matching documents in `hits.hits`.
 - Each matching document's original data is available in its `_source` property.
+
+## <a name="lesson-29">Lesson 29 - HTTP Cookies; Set-Cookie and Cookie headers; Max-Age; HttpOnly and SameSite; Lab15</a>
+
+* **HTTP is stateless**: each request is independent, so the server does not know which user preferences were chosen in previous requests.
+* **Cookie**: a small `name=value` pair that the server asks the browser to store, and that the browser sends back on the following requests.
+  - `Set-Cookie: theme=dark; Path=/` → **response** header, the server asks the browser to store the cookie.
+  - `Cookie: theme=dark; visits=3` → **request** header, added automatically by the browser.
+* Attributes (e.g. `Path`, `Max-Age`) are instructions to the browser. The server **only** receives `name=value` pairs, NEVER the attributes.
+* `Path=/` → the cookie is sent with every request whose path starts with `/`.
+* **Lab15**: Express application that remembers the theme of each user (`light`, `dark` or `mix`), storing nothing on the server.
+  - Cookies handled directly through HTTP headers, WITHOUT `cookie-parser`, `req.cookies` or `res.cookie()`.
+  - `req.headers.cookie` → reads the `Cookie` header (`undefined` when there are no cookies).
+  - `res.setHeader('Set-Cookie', value)` → writes the cookie. An **array** of values sends one `Set-Cookie` header per cookie.
+* Inspect headers with the **Network** tab of the developer tools, or with `curl -i` and `curl -v`.
+***
+* **Set a cookie** — `POST /theme` follows the Post/Redirect/Get pattern:
+  1. **POST** — the browser submits the form, e.g. `theme=dark`, parsed by `express.urlencoded()` into `req.body`.
+  2. **Redirect** — the server responds with `303 See Other`, `Location: /` and `Set-Cookie`.
+  3. **GET** — the browser requests `/`, already with the `Cookie` header.
+* **Read cookies** — split the header on `;`, and each pair at the **first** `=` only.
+* **Cookie values are untrusted input**: the user can edit them in the browser or send any value with `curl -H "Cookie: theme=purple"`.
+  - Always validate, e.g. check that the theme is a key of `THEMES`.
+  - **DON'T** store permissions, prices or user IDs in plain cookies.
+***
+* **Session cookie** vs **persistent cookie**:
+  - Session cookie → no expiry, deleted when the browsing session ends.
+  - Persistent cookie → has a lifetime, given by `Max-Age` (seconds) or `Expires` (absolute date).
+* The **browser** removes an expired cookie. The server is NOT notified.
+* **Extend the lifetime**: the server must send the **complete** cookie again with a new `Max-Age`.
+  - `visits` cookie counts the requests → `maxAge = BASE_AGE + STEP * visits`
+  - e.g. `POST /theme` → `Max-Age=20`; following `GET /` → `25`, `30`, `35`, ...
+  - Both `theme` and `visits` must be refreshed, otherwise `visits` expires first and the count restarts.
+* **Delete a cookie**: there is no "delete cookie" header. Send it again with `Max-Age=0`, or with an expiry in the past.
+  - `Set-Cookie: theme=; Max-Age=0; Path=/`
+  - A cookie is identified by **name**, **domain** and **path**. All three must match.
+  - Use `POST /reset` and NOT `GET /reset`: a `GET` should not change state, and browsers may prefetch links.
+***
+* **Protecting cookies**:
+  - `HttpOnly` → the cookie is not accessible through `document.cookie`, but is still sent to the server. An injected script cannot read a session identifier.
+  - `SameSite=Lax` → the cookie is NOT sent on a `POST` submitted from another site.
+
+```js
+function serializeCookie(name, value, maxAge) {
+  return `${name}=${encodeURIComponent(value)}; Max-Age=${maxAge}; Path=/; HttpOnly; SameSite=Lax`
+}
+```
+
+* Reference: [MDN - Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
