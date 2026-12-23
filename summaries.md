@@ -28,8 +28,7 @@
 * _08-12-2026_ - Lesson 27 - Holiday
 * _09-12-2026_ - [Lesson 28 - Accessing Elasticsearch from JavaScript; Assignment 03 - Q&A and progress review](#lesson-28)
 * _15-12-2026_ - [Lesson 29 - HTTP Cookies; Set-Cookie and Cookie headers; Max-Age; HttpOnly and SameSite; Lab15](#lesson-29)
-
-Lesson 
+* _16-12-2026_ - [Lesson 30 - Authentication; Token in Cookie; OTP; Client-side JavaScript; DOM and fetch](#lesson-30)
 
 ***
 
@@ -656,3 +655,75 @@ function serializeCookie(name, value, maxAge) {
 ```
 
 * Reference: [MDN - Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
+
+## <a name="lesson-30">Lesson 30 - Authentication; Token in Cookie; OTP; Client-side JavaScript; DOM and fetch</a>
+
+* **Authentication** in two phases:
+  1. Credentials → **Token** — performed **once**.
+  2. Request + Token → Access — repeated on **every** request.
+* **Classic flow (WITHOUT OTP)** — the credentials are a username and password:
+  1. The browser submits the login form: `POST /login` with username and password.
+  2. The server validates the credentials and responds with a redirect (`303`) and `Set-Cookie: auth-token=xxxx`.
+  3. The browser sends `Cookie: auth-token=xxxx` on all the following requests.
+* **OTP (One-Time Password)** — a temporary code replaces the password. Obtaining the token now takes **two** requests:
+  1. `POST` with the username → the server validates the username, generates an OTP and stores it in the DB.
+  2. `POST` with the username and the OTP → the server reads the OTP from the DB, validates it and responds with `Set-Cookie: auth-token=xxxx`.
+  3. Request + Token → Access, as in the classic flow.
+* The OTP is sent to the user by **email**. In development, print it with `console.log`.
+***
+* **JavaScript: from the browser to the server**
+  - 1995 — JavaScript is created for the **Netscape** browser. Servers use other languages, e.g. C, Java, C#, Ruby.
+  - Internet Explorer (Microsoft) has its own implementation, different from Netscape's → need for a standard: **ECMA** (ECMAScript).
+  - 2008 — **Chrome**, focused on JavaScript performance, includes the **V8** engine.
+  - 2009 — **Node.js** includes V8 and runs JavaScript **outside the browser**, later with `npm`.
+* **Client-side JavaScript** — runs in the browser and can change the page WITHOUT reloading it.
+* `<script src="index.js"></script>` → the browser downloads and runs the script.
+* **DOM (Document Object Model)** — the page represented as objects, accessible through `document`:
+  - `window.addEventListener("load", main)` → calls `main` only after the page is loaded.
+  - `document.getElementById(id)` → returns the element with that `id`.
+  - `document.querySelectorAll(selector)` → returns all elements that match a CSS selector.
+  - `elem.addEventListener("click", handler)` → calls `handler` on each click.
+  - `elem.insertAdjacentHTML(position, html)` → inserts HTML, e.g. `"afterbegin"` (first child) or `"beforeend"` (last child).
+* **Example 1 — WITHOUT Express** (`lesson30-browser-javascript`): static `index.html` and `index.js`.
+  - `addTask` → reads the `<input>` and appends a `<li>`. The task exists only in the page and is **lost on reload**.
+  - `addJoke` → gets data from a Web API with `fetch` and updates only the list:
+
+```js
+async function addJoke() {
+  const resp = await fetch("https://v2.jokeapi.dev/joke/Programming");
+  const body = await resp.json();
+  const elemTasks = document.getElementById("listOfTasks");
+  elemTasks.insertAdjacentHTML("afterbegin", `<li>${body.joke}</li>`);
+}
+```
+
+***
+* **Example 2 — WITH Express** (`lesson30-browser-javascript-and-express`): tasks are kept on the server and rendered with Handlebars.
+  - `app.use(express.static("public"))` → serves the client-side files, e.g. `public/index.js`.
+  - Add a task → HTML form with `POST /tasks` and redirect (PRG).
+* **HTML forms only support `GET` and `POST`**, NOT `PUT` or `DELETE`. Alternatives:
+  - Workaround with `POST` routes, e.g. `POST /tasks/:id/delete`.
+  - Client-side JavaScript with `fetch(url, { method: "DELETE" })`.
+* Each `<li id="task{{id}}">` holds the task id, used by the click handler of its Delete button:
+
+```js
+// Browser: public/index.js
+async function deleteTask(taskId) {
+  const response = await fetch(`/tasks/${encodeURIComponent(taskId)}`, {
+    method: "DELETE",
+  });
+  if (response.redirected) {
+    window.location.assign(response.url);
+  }
+}
+
+// Server: app.js
+app.delete("/tasks/:id", (req, res) => {
+  delete tasks[req.params.id];
+  res.redirect(303, "/");
+})
+```
+
+* `fetch` follows the redirect, but does NOT change the current page:
+  - `response.redirected` → `true` if the response results from a redirect.
+  - `window.location.assign(url)` → navigates the browser to `url`.
